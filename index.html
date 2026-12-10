@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RealityX 2027 | Cambridge AI &amp; XR Hackathon</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0; color:#fffef8; background:#11133f; font-family:Arial,Helvetica,sans-serif}
+.page {position:relative; isolation:isolate; overflow:hidden; min-height:100svh; padding:0 5.95%; display:flex; flex-direction:column;
+background:radial-gradient(ellipse 39% 42% at 97% 75%,#fffffa 0%,#c7b9ed 30%,transparent 85%),radial-gradient(ellipse 46% 75% at 90% 54%,#935afe 0%,#6033bc 40%,transparent 82%),radial-gradient(ellipse at 90% 18%,#37416d,transparent 47%),#111341}
+header,footer {display:flex; align-items:center; gap:2rem}
+header {justify-content:space-between; min-height:clamp(84px,6.9vw,120px); border-bottom:1px solid #ffffff40}
+.label {font-size:clamp(10px,.8vw,14px); font-weight:700; letter-spacing:.16em; text-transform:uppercase}
+.host {color:#efc797; font-size:.7rem; margin-bottom:.45rem}
+.society {font-size:clamp(16px,1.2vw,22px)}
+main {position:relative; flex:1; display:flex; align-items:center; padding:4.8vw 0}
+.copy {position:relative; z-index:1}
+h1 {margin:.26em 0 .27em; font-size:clamp(76px,9.1vw,180px); line-height:.97; letter-spacing:-.065em}
+h1 span {display:block;color:#f38c38}
+.description {font-size:clamp(18px,1.49vw,30px); line-height:1.45; letter-spacing:-.023em; margin:0 0 1.2em}
+.date {font-size:clamp(16px,1.1vw,22px);margin:0}
+canvas {position:absolute;right:-2%;top:50%;transform:translateY(-46%);width:41%;height:auto}
+footer {border-top:1px solid #ffffff40;min-height:78px}
+a {color:inherit;text-underline-offset:5px}
+@media(max-width:700px){
+.page {padding:0 6%}header {gap:12px}.edition {font-size:13px}.society {font-size:15px}
+main {display:block;padding:2.5rem 0 1rem}h1 {font-size:clamp(70px,17vw,110px)}
+.description br {display:none}.description {max-width:32ch}canvas {position:static;display:block;width:70%;margin:0 0 0 auto;transform:none}
+footer {gap:1rem;flex-wrap:wrap;font-size:14px}.page {background-color:#111341}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header><div><div class="label host">Hosted by the</div><div class="society">Cambridge University <strong>VR/AR Society</strong></div></div><span class="edition">2026 edition</span></header>
+<main><section class="copy"><div class="label">Cambridge AI &amp; XR Hackathon</div>
+<h1><span>RealityX</span>2027</h1>
+<p class="description">An interdisciplinary hackathon exploring real-world<br> applications of artificial intelligence and extended reality.</p>
+<p class="date"><strong>Date TBC</strong></p></section>
+<canvas width="1160" height="1100" aria-hidden="true"></canvas></main>
+<footer><span class="label">Contact us</span><a href="mailto:vrar@cambridgesu.co.uk">vrar@cambridgesu.co.uk</a></footer>
+</div>
+<script>
+// Each outline rotates farther through the depth of the folded X.
+const ctx = document.querySelector('canvas').getContext('2d');
+ctx.scale(2, 2);
+const front = [[16,16],[142,16],[212,139],[289,16],[412,16],[280,224],[426,442],[291,442],[211,310],[138,442],[9,442],[149,225]];
+const rear = [[85,154],[194,111],[313,185],[316,98],[412,16],[370,274],[553,401],[424,455],[351,358],[331,493],[233,540],[269,316]];
+for (let i=32;i>=0;i--) {
+  const t=i/32;
+  ctx.beginPath();
+  front.forEach(([x,y],j)=>{
+    const bend=Math.sin(Math.PI*t);
+    const px=x+(rear[j][0]-x)*t-4*bend;
+    const py=y+(rear[j][1]-y)*t+6*bend;
+    if(j===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+  });
+  ctx.closePath();
+  ctx.strokeStyle='rgba(255,254,248,'+(1-.70*t)+')';
+  ctx.lineWidth=1;
+  ctx.stroke();
+}
+</script>
+</body>
+</html>
