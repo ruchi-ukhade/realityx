@@ -17,7 +17,11 @@ body {
   padding: 0 5.95%;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(ellipse 39% 42% at 97% 75%,#fffffa 0%,#c7b9ed 30%,transparent 85%),radial-gradient(ellipse 46% 75% at 90% 54%,#935afe 0%,#6033bc 40%,transparent 82%),radial-gradient(ellipse at 90% 18%,#37416d,transparent 47%),#111341;
+  background:
+    radial-gradient(ellipse 39% 42svh at 97% 75svh, #fffffa 0%, #c7b9ed 30%, transparent 85%),
+    radial-gradient(ellipse 46% 75svh at 90% 54svh, #935afe 0%, #6033bc 40%, transparent 82%),
+    radial-gradient(ellipse at 90% 18%, #37416d, transparent 47%) top / 100% 100svh no-repeat,
+    #111341;
 }
 
 header,footer {
@@ -51,8 +55,12 @@ header {
 
 /* Hackathon layout and typography */
 main {
-  position: relative;
   flex: 1;
+}
+
+.hero {
+  position: relative;
+  min-height: calc(100svh - clamp(84px,6.9vw,120px) - 78px);
   display: flex;
   align-items: center;
   padding: 4.8vw 0;
@@ -87,6 +95,12 @@ h1 span {
   margin: 0;
 }
 
+.team-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-weight: 700;
+}
+
 /* Position the decorative wireframe on desktop */
 canvas {
   position: absolute;
@@ -95,6 +109,53 @@ canvas {
   transform: translateY(-46%);
   width: 41%;
   height: auto;
+}
+
+.team {
+  position: relative;
+  padding: clamp(2.5rem,6vw,6rem) 0;
+  border-top: 1px solid #ffffff40;
+}
+
+.team h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem,5vw,4rem);
+  letter-spacing: -.045em;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: clamp(1rem,3vw,2.5rem);
+}
+
+.officer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.officer h3 {
+  margin: .85rem 0 .25rem;
+}
+
+.officer p {
+  margin: 0;
+  color: #efc797;
+}
+
+@media (max-width: 900px) {
+  .team-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 footer {
@@ -125,7 +186,7 @@ a {
     font-size: 15px;
   }
 
-  main {
+  .hero {
     display: block;
     padding: 2.5rem 0 1rem;
   }
@@ -154,6 +215,12 @@ a {
     gap: 1rem;
     flex-wrap: wrap;
     font-size: 14px;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    max-width: 24rem;
+    gap: 2rem;
   }
 
   .page {
